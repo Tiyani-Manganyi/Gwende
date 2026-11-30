@@ -151,7 +151,7 @@
       color: #e63946;
     }
 
-    .card, .video-card {
+    .card {
       transition: transform 0.3s, box-shadow 0.3s;
       background: var(--card-bg);
       border-radius: 24px;
@@ -160,7 +160,7 @@
       height: 100%;
     }
 
-    body.dark-mode .card, body.dark-mode .video-card {
+    body.dark-mode .card {
       background: #1e293b;
     }
 
@@ -720,7 +720,7 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#agentic">Agentic</a></li>
-          <li><a href="https://pius-agentic-quota.vercel.app/courses">other project</a></li>
+          <li><a href="https://pius-agentic-quota.vercel.app/courses" target="_blank" rel="noopener">Agentic Quota</a></li>
           <li class="dropdown">
             <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Highlights <i class="bi bi-chevron-down"></i></a>
             <ul class="dropdown-menu">
@@ -970,6 +970,18 @@
               </div>
             </div>
           </div>
+
+          <div class="col-lg-4 col-md-6 project-card" data-category="flagship">
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600" class="card-img-top" alt="Pius Agentic Quota">
+              <div class="card-body">
+                <span class="badge-agentic">🤖 AI Agent Platform</span>
+                <h3>Pius Agentic Quota</h3>
+                <p>Professional AI Agent Library, Testing Platform &amp; Management System — build, test and deploy intelligent agents at scale.</p>
+                <a href="https://pius-agentic-quota.vercel.app/courses" target="_blank" rel="noopener" class="btn btn-apply">Launch →</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1164,32 +1176,7 @@
       </div>
     </section>
 
-    <!-- Video Demos -->
-    <section id="videos" class="section py-5" style="background:#f1f5f9;">
-      <div class="container section-title"><h2>Video Demos</h2></div>
-      <div class="container">
-        <div class="row">
-          <div class="col-md-4">
-            <video controls class="w-100">
-              <source src="assets/img/n8n_AI_AGENT_2.mp4" type="video/mp4">
-            </video>
-            <h3>AI Agent</h3>
-          </div>
-          <div class="col-md-4">
-            <video controls class="w-100">
-              <source src="assets/img/Record.mp4" type="video/mp4">
-            </video>
-            <h3>TUT Portal</h3>
-          </div>
-          <div class="col-md-4">
-            <video controls class="w-100">
-              <source src="assets/img/South African Case AI_.mp4" type="video/mp4">
-            </video>
-            <h3>Case Law AI</h3>
-          </div>
-        </div>
-      </div>
-    </section>
+
 
     <!-- Marquee -->
     <div class="marquee-section">
