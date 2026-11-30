@@ -342,142 +342,203 @@
 
     .whatsapp-float:hover { transform: scale(1.08); }
 
-    /* AI Chat Widget */
+    /* ═══ ADVANCED AI CHAT WIDGET ═══ */
     .ai-chat-widget { position: fixed; bottom: 28px; right: 28px; z-index: 10000; }
 
     .chat-toggle-btn {
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
+      width: 68px; height: 68px; border-radius: 50%;
       background: linear-gradient(135deg, #e63946, #ff6b6b);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 28px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(230,57,70,0.5);
-      border: 0;
-      padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 28px; cursor: pointer;
+      box-shadow: 0 8px 28px rgba(230,57,70,0.5);
+      border: 0; padding: 0; position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
+    .chat-toggle-btn:hover { transform: scale(1.08); box-shadow: 0 12px 36px rgba(230,57,70,0.6); }
+
+    .chat-toggle-btn .chat-badge-dot {
+      position: absolute; top: 6px; right: 6px;
+      width: 14px; height: 14px; background: #22c55e;
+      border-radius: 50%; border: 2px solid white;
+      animation: badgePulse 2s infinite;
+    }
+    @keyframes badgePulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
 
     .chat-panel {
-      position: absolute;
-      bottom: 80px;
-      right: 0;
-      width: 360px;
-      height: 500px;
+      position: absolute; bottom: 84px; right: 0;
+      width: 390px; height: 560px;
       background: var(--card-bg);
-      border-radius: 28px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+      display: none; flex-direction: column; overflow: hidden;
+      animation: chatSlideUp 0.3s ease;
     }
+    @keyframes chatSlideUp { from{transform:translateY(20px);opacity:0;} to{transform:translateY(0);opacity:1;} }
 
     body.dark-mode .chat-panel { background: #1e293b; }
 
     .chat-header {
-      background: #e63946;
-      color: white;
-      padding: 16px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: linear-gradient(135deg, #e63946, #c1121f);
+      color: white; padding: 16px 20px;
+      display: flex; justify-content: space-between; align-items: center;
     }
+    .chat-header-info { display: flex; align-items: center; gap: 12px; }
+    .chat-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .chat-header-text h4 { margin: 0; font-size: 0.95rem; font-weight: 700; }
+    .chat-header-text small { font-size: 0.72rem; opacity: 0.85; }
+    .chat-status-dot {
+      display: inline-block; width: 8px; height: 8px;
+      background: #22c55e; border-radius: 50%; margin-right: 4px;
+      vertical-align: middle;
+    }
+    .chat-header-actions { display: flex; gap: 8px; align-items: center; }
+    .chat-header-actions button {
+      background: rgba(255,255,255,0.15); border: none; color: white;
+      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; transition: 0.2s;
+    }
+    .chat-header-actions button:hover { background: rgba(255,255,255,0.3); }
 
     .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      flex: 1; overflow-y: auto; padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      scroll-behavior: smooth;
     }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(230,57,70,0.3); border-radius: 4px; }
+
+    .msg-group { display: flex; flex-direction: column; gap: 4px; }
+    .msg-time {
+      font-size: 0.65rem; color: var(--muted); padding: 0 4px;
+      margin-top: 2px;
+    }
+    .msg-time.user-time { text-align: right; }
 
     .message {
-      max-width: 85%;
-      padding: 10px 14px;
-      border-radius: 18px;
-      font-size: 0.85rem;
+      max-width: 85%; padding: 10px 14px; border-radius: 18px;
+      font-size: 0.84rem; line-height: 1.5; word-wrap: break-word;
+      animation: msgFade 0.3s ease;
     }
+    @keyframes msgFade { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
 
-    .bot-message { background: #f1f5f9; align-self: flex-start; }
+    .bot-message {
+      background: #f1f5f9; align-self: flex-start;
+      border-bottom-left-radius: 6px;
+    }
     body.dark-mode .bot-message { background: rgba(255,255,255,0.08); }
 
-    .user-message { background: #e63946; color: white; align-self: flex-end; }
+    .user-message {
+      background: linear-gradient(135deg, #e63946, #ff6b6b);
+      color: white; align-self: flex-end;
+      border-bottom-right-radius: 6px;
+    }
+
+    /* Typing indicator */
+    .typing-indicator {
+      display: flex; gap: 5px; padding: 12px 16px;
+      align-self: flex-start; background: #f1f5f9;
+      border-radius: 18px; border-bottom-left-radius: 6px;
+    }
+    body.dark-mode .typing-indicator { background: rgba(255,255,255,0.08); }
+    .typing-indicator span {
+      width: 8px; height: 8px; background: #94a3b8;
+      border-radius: 50%; animation: typingBounce 1.4s infinite;
+    }
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingBounce {
+      0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-8px);}
+    }
+
+    /* Smart suggestions after bot response */
+    .msg-suggestions {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 8px; align-self: flex-start;
+    }
+    .msg-suggest-btn {
+      background: rgba(230,57,70,0.08); color: #e63946;
+      border: 1px solid rgba(230,57,70,0.2);
+      padding: 5px 12px; border-radius: 20px;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer;
+      transition: 0.2s;
+    }
+    .msg-suggest-btn:hover { background: #e63946; color: white; border-color: #e63946; }
 
     .chat-input-area {
-      display: flex;
-      padding: 12px;
-      gap: 8px;
-      border-top: 1px solid rgba(226,232,240,0.9);
-      background: rgba(255,255,255,0.0);
+      display: flex; padding: 12px 16px; gap: 8px;
+      border-top: 1px solid rgba(226,232,240,0.3);
+      background: var(--card-bg); align-items: center;
     }
 
     .chat-input {
-      flex: 1;
-      padding: 10px;
-      border-radius: 40px;
-      border: 1px solid #ccc;
-      background: transparent;
-      color: inherit;
+      flex: 1; padding: 10px 16px; border-radius: 40px;
+      border: 2px solid rgba(230,57,70,0.15);
+      background: transparent; color: inherit;
+      font-size: 0.85rem; transition: border-color 0.2s;
     }
-
-    body.dark-mode .chat-input { border-color: rgba(148,163,184,0.6); }
+    .chat-input:focus { border-color: #e63946; outline: none; }
+    body.dark-mode .chat-input { border-color: rgba(148,163,184,0.3); }
+    body.dark-mode .chat-input:focus { border-color: #e63946; }
 
     .chat-send {
-      background: #e63946;
-      border: none;
-      border-radius: 40px;
-      padding: 0 18px;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
+      background: linear-gradient(135deg, #e63946, #ff6b6b);
+      border: none; border-radius: 50%;
+      width: 42px; height: 42px; min-width: 42px;
+      color: white; font-weight: bold; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; transition: 0.2s;
     }
+    .chat-send:hover { transform: scale(1.08); }
 
     .voice-btn {
-      background: #8b5cf6;
-      border: none;
-      border-radius: 50%;
-      width: 44px;
-      height: 44px;
-      color: white;
-      cursor: pointer;
-      padding: 0;
+      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      border: none; border-radius: 50%;
+      width: 42px; height: 42px; min-width: 42px;
+      color: white; cursor: pointer; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; transition: 0.2s;
     }
+    .voice-btn:hover { transform: scale(1.08); }
 
     .voice-btn.listening {
-      background: #e63946;
-      animation: pulse 1s infinite;
+      background: linear-gradient(135deg, #e63946, #ff6b6b);
+      animation: voicePulse 1s infinite;
+    }
+    @keyframes voicePulse {
+      0%{transform:scale(1);box-shadow:0 0 0 0 rgba(230,57,70,0.5);}
+      70%{transform:scale(1.05);box-shadow:0 0 0 12px rgba(230,57,70,0);}
+      100%{transform:scale(1);box-shadow:0 0 0 0 rgba(230,57,70,0);}
     }
 
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.1); opacity: 0.7; }
-      100% { transform: scale(1); opacity: 1; }
+    .tts-btn {
+      background: rgba(139,92,246,0.1); border: none;
+      width: 26px; height: 26px; border-radius: 50%;
+      cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 0.7rem; margin-left: 6px; vertical-align: middle;
+      color: #8b5cf6; transition: 0.2s;
     }
+    .tts-btn:hover { background: #8b5cf6; color: white; }
+    .tts-btn.speaking { background: #e63946; color: white; animation: voicePulse 1s infinite; }
 
     .quick-chip {
-      background: rgba(230,57,70,0.1);
-      color: #e63946;
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      border: none;
-      margin: 4px;
-      font-weight: 600;
+      background: rgba(230,57,70,0.08); color: #e63946;
+      border: 1px solid rgba(230,57,70,0.15);
+      padding: 6px 14px; border-radius: 30px;
+      font-size: 0.73rem; cursor: pointer;
+      font-weight: 600; transition: 0.2s;
     }
+    .quick-chip:hover { background: #e63946; color: white; border-color: #e63946; }
 
     .close-chat {
-      cursor: pointer;
-      user-select: none;
-      padding: 4px 8px;
-      border-radius: 10px;
-      outline: none;
+      cursor: pointer; user-select: none;
+      padding: 4px 8px; border-radius: 10px; outline: none;
     }
     .close-chat:focus-visible {
       outline: 3px solid rgba(255,255,255,0.6);
@@ -485,7 +546,7 @@
     }
 
     @media (max-width: 768px) {
-      .chat-panel { width: 300px; right: -10px; }
+      .chat-panel { width: 320px; right: -10px; height: 500px; }
       .exp-item { flex-direction: column !important; padding-left: 40px; }
       .exp-content { width: 100%; }
       .exp-dot { left: 20px; }
@@ -567,6 +628,81 @@
       border-radius: 10px;
     }
     .skip-to-content:focus { left: 20px; }
+
+    /* ========== PROJECT DETAIL MODAL ========== */
+    .btn-detail {
+      background: transparent;
+      border: 2px solid #8b5cf6;
+      color: #8b5cf6;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-left: 8px;
+    }
+    .btn-detail:hover { background: #8b5cf6; color: white; }
+
+    .project-modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 20000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .project-modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .project-modal {
+      background: var(--card-bg);
+      border-radius: 28px;
+      max-width: 680px; width: 92%;
+      max-height: 88vh; overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      animation: pmSlideUp 0.35s ease;
+    }
+    @keyframes pmSlideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .pm-close {
+      position: absolute; top: 16px; right: 20px;
+      background: rgba(0,0,0,0.5); color: white;
+      border: none; border-radius: 50%;
+      width: 36px; height: 36px; font-size: 1.3rem;
+      cursor: pointer; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pm-close:hover { background: #e63946; }
+
+    .pm-img { width: 100%; height: 240px; object-fit: cover; border-radius: 28px 28px 0 0; }
+
+    .pm-body { padding: 28px 32px 32px; }
+
+    .pm-badge {
+      display: inline-block;
+      background: rgba(139,92,246,0.12);
+      color: #8b5cf6;
+      padding: 5px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .pm-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; }
+
+    .pm-section { margin-bottom: 20px; }
+    .pm-section h4 { font-size: 0.95rem; font-weight: 700; color: #e63946; margin-bottom: 8px; }
+    .pm-section p { font-size: 0.9rem; line-height: 1.65; color: var(--text); opacity: 0.88; }
+
+    .pm-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pm-tech span {
+      background: rgba(230,57,70,0.1); color: #e63946;
+      padding: 4px 14px; border-radius: 20px;
+      font-size: 0.78rem; font-weight: 600;
+    }
+    .pm-actions { display: flex; gap: 12px; flex-wrap: wrap; }
   </style>
 </head>
 
@@ -746,6 +882,7 @@
           <button class="filter-tab active" data-filter="all" type="button" style="background-color: #3b82f6; color: white; border: none; padding: 8px 20px; border-radius: 9999px; font-weight: 600; cursor: pointer; margin: 0 4px; transition: 0.2s;">All</button>
 <button class="filter-tab" data-filter="wil" type="button" style="background-color: #f3f4f6; color: #374151; border: none; padding: 8px 20px; border-radius: 9999px; font-weight: 600; cursor: pointer; margin: 0 4px; transition: 0.2s;">WIL</button>
 <button class="filter-tab" data-filter="grad" type="button" style="background-color: #f3f4f6; color: #374151; border: none; padding: 8px 20px; border-radius: 9999px; font-weight: 600; cursor: pointer; margin: 0 4px; transition: 0.2s;">Graduate</button>
+<button class="filter-tab" data-filter="flagship" type="button" style="background-color: #f3f4f6; color: #374151; border: none; padding: 8px 20px; border-radius: 9999px; font-weight: 600; cursor: pointer; margin: 0 4px; transition: 0.2s;">🚀 Flagship</button>
         </div>
 
         <div class="row gy-4" id="projects-container">
@@ -781,9 +918,78 @@
               </div>
             </div>
           </div>
+
+          <!-- ═══ FLAGSHIP PROJECTS ═══ -->
+          <div class="col-lg-4 col-md-6 project-card" data-category="flagship">
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" class="card-img-top" alt="Retail Agent AI">
+              <div class="card-body">
+                <span class="badge-agentic">🛒 Retail AI Agent</span>
+                <h3>Retail Agent AI</h3>
+                <p>AI-powered retail operations with smart inventory & dynamic pricing.</p>
+                <a href="https://retail-agent-2p8b.onrender.com/" target="_blank" rel="noopener" class="btn btn-apply">Launch →</a>
+                <button class="btn-detail" onclick="openProjectModal('retail')">Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 project-card" data-category="flagship">
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1504297050568-910d24c426d3?w=600" class="card-img-top" alt="Umgeni Water">
+              <div class="card-body">
+                <span class="badge-agentic">💧 Water Intelligence</span>
+                <h3>Umgeni Water Ops</h3>
+                <p>Integrated operations dashboard for bulk water utility monitoring.</p>
+                <a href="https://umgeni-web.vercel.app/" target="_blank" rel="noopener" class="btn btn-apply">Launch →</a>
+                <button class="btn-detail" onclick="openProjectModal('umgeni')">Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 project-card" data-category="flagship">
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600" class="card-img-top" alt="BuzzBooks Accounting">
+              <div class="card-body">
+                <span class="badge-agentic">📊 Business Platform</span>
+                <h3>BuzzBooks Accounting</h3>
+                <p>Full-service accounting website with AI chat agent & WhatsApp auto-respond.</p>
+                <button class="btn-detail" onclick="openProjectModal('buzzbooks')" style="margin-left:0;">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 project-card" data-category="flagship">
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600" class="card-img-top" alt="SAHPRA Regula AI">
+              <div class="card-body">
+                <span class="badge-agentic">⚕️ Regulatory AI</span>
+                <h3>SAHPRA Regula AI</h3>
+                <p>Multi-agent AI workspace for health product regulatory compliance.</p>
+                <a href="https://sahprawebapp.vercel.app/#home" target="_blank" rel="noopener" class="btn btn-apply">Launch →</a>
+                <button class="btn-detail" onclick="openProjectModal('sahpra')">Details</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- Project Detail Modal -->
+    <div class="project-modal-overlay" id="projectModalOverlay">
+      <div class="project-modal">
+        <button class="pm-close" id="pmClose" aria-label="Close">&times;</button>
+        <img class="pm-img" id="pmImg" src="" alt="">
+        <div class="pm-body">
+          <span class="pm-badge" id="pmBadge"></span>
+          <h3 class="pm-title" id="pmTitle"></h3>
+          <div class="pm-section"><h4>📋 Description</h4><p id="pmDesc"></p></div>
+          <div class="pm-section"><h4>⚠️ Problem Statement</h4><p id="pmProblem"></p></div>
+          <div class="pm-section"><h4>✅ Conclusion</h4><p id="pmConclusion"></p></div>
+          <div class="pm-section"><h4>🛠️ Tech Stack</h4><div class="pm-tech" id="pmTech"></div></div>
+          <div class="pm-actions" id="pmActions"></div>
+        </div>
+      </div>
+    </div>
 
     <!-- AGENTIC SECTION -->
     <section id="agentic" class="agentic-section">
@@ -807,17 +1013,6 @@
               </div>
             </div>
           </div>
-         <div class="col-md-6 col-lg-4">
-  <div class="card h-100">
-    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" class="card-img-top" alt="Store">
-    <div class="card-body">
-      <span class="badge-agentic">🛍️ Retail AI</span>
-      <h3>Simple Store Manager</h3>
-    
-      <a href="https://simple-store-manager-6153.taskade.app/" target="_blank" rel="noopener" class="btn btn-apply">Open →</a>
-    </div>
-  </div>
-</div>
 
   <div class="col-md-6 col-lg-4">
   <div class="card h-100">
@@ -843,17 +1038,6 @@
   </div>
 </div>
 
-<div class="col-md-6 col-lg-4">
-  <div class="card h-100">
-    <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c?w=600" class="card-img-top" alt="Car repair and diagnostics">
-    <div class="card-body">
-      <span class="badge-agentic">📅 Tiyani AutoFix Pro Car System</span>
-      <h3>AutoFix Pro</h3>
-      
-      <a href="https://car-repair-alpha.vercel.app/" target="_blank" rel="noopener" class="btn btn-apply">Plan →</a>
-    </div>
-  </div>
-</div>
 
           <div class="col-md-6 col-lg-4">
             <div class="card h-100 text-center">
@@ -1060,44 +1244,66 @@
 
   <button id="dark-mode-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
 
-  <!-- AI Assistant Widget with Voice -->
+  <!-- ═══ ADVANCED AI ASSISTANT WIDGET ═══ -->
   <div class="ai-chat-widget">
-    <button
-      class="chat-toggle-btn"
-      id="chatToggleBtn"
-      type="button"
-      aria-haspopup="dialog"
-      aria-controls="chatPanel"
-      aria-expanded="false"
+    <button class="chat-toggle-btn" id="chatToggleBtn" type="button"
+      aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false"
       aria-label="Open AI assistant">
       <i class="bi bi-robot"></i>
+      <span class="chat-badge-dot"></span>
     </button>
 
-    <div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Tiyani AI assistant">
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Tiyani AI Pro assistant">
+      <!-- Advanced header -->
       <div class="chat-header">
-        <span>Tiyani AI (Voice)</span>
-        <span id="closeChatBtn" class="close-chat" tabindex="0" role="button" aria-label="Close chat">✕</span>
+        <div class="chat-header-info">
+          <div class="chat-avatar">🤖</div>
+          <div class="chat-header-text">
+            <h4>Tiyani AI Pro</h4>
+            <small><span class="chat-status-dot"></span>Online · Voice Enabled</small>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button id="ttsToggleBtn" type="button" title="Toggle voice replies" aria-label="Toggle voice replies">🔊</button>
+          <button id="clearChatBtn" type="button" title="Clear chat" aria-label="Clear chat">🗑️</button>
+          <button id="closeChatBtn" type="button" title="Close" aria-label="Close chat">✕</button>
+        </div>
       </div>
 
+      <!-- Messages area -->
       <div class="chat-messages" id="chatMessages">
-        <div class="message bot-message">
-          🎤 Hi! I'm Tiyani AI. Ask me about Agentic apps, awards, skills, or my Person-OS. Click mic 🎙️ to speak!
+        <div class="msg-group">
+          <div class="message bot-message">
+            👋 Hi! I'm <b>Tiyani AI Pro</b> — your intelligent portfolio assistant with voice input & output.<br><br>
+            🎤 <b>Speak</b> or type your questions<br>
+            🔊 I can <b>read answers aloud</b><br>
+            💡 I know about <b>all projects, skills, awards & more</b>
+          </div>
+          <div class="msg-time">Just now</div>
         </div>
 
-        <div class="quick-reply" aria-label="Quick questions">
-          <button class="quick-chip" type="button" data-question="What Agentic apps have you built?">Agentic Apps</button>
-          <button class="quick-chip" type="button" data-question="Show me your awards">Awards</button>
-          <button class="quick-chip" type="button" data-question="What are your skills?">Skills</button>
-          <button class="quick-chip" type="button" data-question="How can I contact Tiyani?">Contact</button>
+        <div class="quick-reply" aria-label="Quick questions" style="display:flex;flex-wrap:wrap;gap:5px;padding:4px 4px 0;">
+          <button class="quick-chip" type="button" data-question="Show me all your projects">📁 All Projects</button>
+          <button class="quick-chip" type="button" data-question="Tell me about Retail Agent AI">🛒 Retail AI</button>
+          <button class="quick-chip" type="button" data-question="Tell me about Umgeni Water">💧 Umgeni</button>
+          <button class="quick-chip" type="button" data-question="Tell me about BuzzBooks">📊 BuzzBooks</button>
+          <button class="quick-chip" type="button" data-question="Tell me about SAHPRA Regula AI">⚕️ SAHPRA</button>
+          <button class="quick-chip" type="button" data-question="What are your skills and tech stack?">💻 Skills</button>
+          <button class="quick-chip" type="button" data-question="Show me your awards and certifications">🏆 Awards</button>
+          <button class="quick-chip" type="button" data-question="How can I hire or contact Tiyani?">📧 Contact</button>
+          <button class="quick-chip" type="button" data-question="Tell me about Tiyani's education">🎓 Education</button>
         </div>
       </div>
 
+      <!-- Input area -->
       <div class="chat-input-area">
-        <input type="text" class="chat-input" id="chatInput" placeholder="Ask me..." autocomplete="off">
         <button class="voice-btn" id="voiceBtn" type="button" aria-label="Start voice input">
           <i class="bi bi-mic"></i>
         </button>
-        <button class="chat-send" id="chatSendBtn" type="button">Send</button>
+        <input type="text" class="chat-input" id="chatInput" placeholder="Ask about projects, skills, awards..." autocomplete="off">
+        <button class="chat-send" id="chatSendBtn" type="button" aria-label="Send message">
+          <i class="bi bi-send"></i>
+        </button>
       </div>
     </div>
   </div>
@@ -1175,48 +1381,456 @@
       });
     }
 
-    // ========== AI ASSISTANT WITH VOICE ==========
+    // ═══════════════════════════════════════════════════════════
+    // TIYANI AI PRO — ADVANCED ASSISTANT ENGINE
+    // Features: NLP intent scoring, conversation context, TTS,
+    //           typing indicators, smart suggestions, timestamps
+    // ═══════════════════════════════════════════════════════════
+
     const chatPanel = document.getElementById('chatPanel');
     const chatToggle = document.getElementById('chatToggleBtn');
-    const closeChat = document.getElementById('closeChatBtn');
     const chatMsgs = document.getElementById('chatMessages');
     const chatInput = document.getElementById('chatInput');
     const sendBtn = document.getElementById('chatSendBtn');
     const voiceBtn = document.getElementById('voiceBtn');
+    const closeBtn = document.getElementById('closeChatBtn');
+    const clearBtn = document.getElementById('clearChatBtn');
+    const ttsToggleBtn = document.getElementById('ttsToggleBtn');
 
+    // ── State ──
+    let ttsEnabled = false;
+    let conversationHistory = [];
+    let lastIntent = null;
+    let msgCount = 0;
+
+    // ── Helpers ──
+    function getTimeStr(){
+      return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    }
+
+    function stripHtml(html){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    // ── Chat open/close ──
     function setChatOpen(isOpen){
       if(!chatPanel || !chatToggle) return;
       chatPanel.style.display = isOpen ? 'flex' : 'none';
       chatToggle.setAttribute('aria-expanded', String(isOpen));
-
-      if(isOpen && chatInput){
-        setTimeout(()=> chatInput.focus(), 50);
-      }
+      if(isOpen && chatInput) setTimeout(()=>chatInput.focus(), 80);
     }
 
-    if(chatToggle){
-      chatToggle.addEventListener('click', ()=>{
-        const isOpen = chatPanel && chatPanel.style.display === 'flex';
-        setChatOpen(!isOpen);
-      });
-    }
-
-    if(closeChat){
-      closeChat.addEventListener('click', ()=> setChatOpen(false));
-      closeChat.addEventListener('keydown', (e)=>{
-        if(e.key === 'Enter' || e.key === ' '){
-          e.preventDefault();
-          setChatOpen(false);
-        }
-      });
-    }
-
-    document.getElementById('openAiFromMenu')?.addEventListener('click', (e)=>{
-      e.preventDefault();
-      setChatOpen(true);
+    chatToggle?.addEventListener('click', ()=>{
+      setChatOpen(chatPanel?.style.display !== 'flex');
     });
 
-    let recognition = null;
+    closeBtn?.addEventListener('click', ()=> setChatOpen(false));
+    document.getElementById('openAiFromMenu')?.addEventListener('click', (e)=>{
+      e.preventDefault(); setChatOpen(true);
+    });
+
+    // ── Clear chat ──
+    clearBtn?.addEventListener('click', ()=>{
+      if(!chatMsgs) return;
+      chatMsgs.innerHTML = '';
+      conversationHistory = [];
+      lastIntent = null;
+      msgCount = 0;
+      addBotMessage("🔄 Chat cleared! How can I help you?", [
+        {text:'📁 Projects', q:'Show me all your projects'},
+        {text:'💻 Skills', q:'What are your skills?'},
+        {text:'📧 Contact', q:'How can I contact Tiyani?'}
+      ]);
+    });
+
+    // ── TTS toggle ──
+    ttsToggleBtn?.addEventListener('click', ()=>{
+      ttsEnabled = !ttsEnabled;
+      ttsToggleBtn.textContent = ttsEnabled ? '🔊' : '🔇';
+      ttsToggleBtn.title = ttsEnabled ? 'Voice replies ON' : 'Voice replies OFF';
+      if(!ttsEnabled) window.speechSynthesis?.cancel();
+    });
+
+    // ── Text-to-Speech ──
+    function speakText(text){
+      if(!ttsEnabled || !window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const clean = stripHtml(text).replace(/[→←↑↓►▶]/g,'');
+      if(!clean.trim()) return;
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.rate = 1.0; utter.pitch = 1.0; utter.lang = 'en-ZA';
+      // Try to pick a good voice
+      const voices = speechSynthesis.getVoices();
+      const preferred = voices.find(v => v.lang.startsWith('en') && v.name.includes('Male'))
+                     || voices.find(v => v.lang.startsWith('en-ZA'))
+                     || voices.find(v => v.lang.startsWith('en'));
+      if(preferred) utter.voice = preferred;
+      speechSynthesis.speak(utter);
+    }
+
+    // ── Add messages with timestamps & TTS button ──
+    function addUserMessage(text){
+      if(!chatMsgs) return;
+      const group = document.createElement('div');
+      group.className = 'msg-group';
+
+      const msg = document.createElement('div');
+      msg.className = 'message user-message';
+      msg.textContent = text;
+      group.appendChild(msg);
+
+      const time = document.createElement('div');
+      time.className = 'msg-time user-time';
+      time.textContent = getTimeStr();
+      group.appendChild(time);
+
+      chatMsgs.appendChild(group);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      msgCount++;
+    }
+
+    function addBotMessage(html, suggestions){
+      if(!chatMsgs) return;
+      const group = document.createElement('div');
+      group.className = 'msg-group';
+
+      const msg = document.createElement('div');
+      msg.className = 'message bot-message';
+      // Add TTS button to bot messages
+      msg.innerHTML = html + ' <button class="tts-btn" onclick="speakText(this.parentElement.innerText)" title="Read aloud" aria-label="Read aloud">🔊</button>';
+      group.appendChild(msg);
+
+      const time = document.createElement('div');
+      time.className = 'msg-time';
+      time.textContent = getTimeStr();
+      group.appendChild(time);
+
+      // Smart suggestions
+      if(suggestions && suggestions.length > 0){
+        const sugDiv = document.createElement('div');
+        sugDiv.className = 'msg-suggestions';
+        suggestions.forEach(s => {
+          const btn = document.createElement('button');
+          btn.className = 'msg-suggest-btn';
+          btn.textContent = s.text;
+          btn.addEventListener('click', ()=>{ processUserInput(s.q); });
+          sugDiv.appendChild(btn);
+        });
+        group.appendChild(sugDiv);
+      }
+
+      chatMsgs.appendChild(group);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+
+      // Auto-speak if TTS is on
+      if(ttsEnabled) speakText(html);
+    }
+
+    // ── Typing indicator ──
+    function showTyping(){
+      if(!chatMsgs) return null;
+      const el = document.createElement('div');
+      el.className = 'typing-indicator';
+      el.innerHTML = '<span></span><span></span><span></span>';
+      chatMsgs.appendChild(el);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      return el;
+    }
+
+    function removeTyping(el){
+      if(el && el.parentNode) el.parentNode.removeChild(el);
+    }
+
+    // ══════════════════════════════════════════════════
+    // ADVANCED NLP ENGINE — Intent scoring with fuzzy match
+    // ══════════════════════════════════════════════════
+
+    const intents = [
+      {
+        id: 'greeting',
+        keywords: ['hi','hello','hey','howzit','yo','sup','good morning','good afternoon','good evening','whats up','hola'],
+        response: ()=> "👋 Hey there! I'm <b>Tiyani AI Pro</b> — your smart portfolio assistant. I know about all of Tiyani's projects, skills, awards, education & contact info. What would you like to explore?",
+        suggestions: [
+          {text:'📁 Projects', q:'Show me all your projects'},
+          {text:'💻 Skills', q:'What are your skills?'},
+          {text:'🏆 Awards', q:'Show me your awards'}
+        ]
+      },
+      {
+        id: 'thanks',
+        keywords: ['thank','thanks','cheers','appreciate','awesome','great','cool','perfect','nice'],
+        response: ()=> "🙏 Glad I could help! Is there anything else you'd like to know about Tiyani's work?",
+        suggestions: [
+          {text:'📁 More projects', q:'Show me all your projects'},
+          {text:'📧 Contact', q:'How can I contact Tiyani?'}
+        ]
+      },
+      {
+        id: 'retail',
+        keywords: ['retail agent','retail ai','retail','inventory','pricing engine','store management','render','stock'],
+        response: ()=> "🛒 <b>Retail Agent AI</b> — An AI-powered retail operations platform bringing autonomous intelligence to store management.<br><br>🔹 <b>Smart inventory</b> tracking with predictive restocking<br>🔹 <b>Dynamic pricing</b> engines adapting to market demand<br>🔹 <b>Customer analytics</b> with behaviour insights<br>🔹 <b>24/7 AI assistant</b> for product queries<br><br>🛠️ <b>Tech:</b> Python, Flask, AI/ML, REST API, Render<br><br><a href='https://retail-agent-2p8b.onrender.com/' target='_blank' style='color:#e63946;font-weight:700;'>🚀 Try Live Demo →</a>",
+        suggestions: [
+          {text:'💧 Umgeni Water', q:'Tell me about Umgeni Water'},
+          {text:'📊 BuzzBooks', q:'Tell me about BuzzBooks'},
+          {text:'⚕️ SAHPRA', q:'Tell me about SAHPRA'}
+        ]
+      },
+      {
+        id: 'umgeni',
+        keywords: ['umgeni','water','scada','reservoir','telemetry','leak detection','drought','water quality','kzn','kwazulu'],
+        response: ()=> "💧 <b>Umgeni Water Integrated Operations</b> — A comprehensive dashboard for monitoring bulk water utility infrastructure in KwaZulu-Natal.<br><br>🔹 <b>Production monitoring</b> & reservoir levels<br>🔹 <b>Water quality</b> indices & sampling<br>🔹 <b>SCADA/Telemetry</b> integration concepts<br>🔹 <b>AI Analytics:</b> Demand forecasting, leak detection, predictive maintenance<br>🔹 <b>Drought/Flood watch</b> with live Open-Meteo weather<br>🔹 <b>Community services</b> & governance<br><br>🛠️ <b>Tech:</b> HTML5, CSS3, JS, Open-Meteo API, Vercel<br><br><a href='https://umgeni-web.vercel.app/' target='_blank' style='color:#e63946;font-weight:700;'>🚀 View Dashboard →</a>",
+        suggestions: [
+          {text:'🛒 Retail Agent', q:'Tell me about Retail Agent AI'},
+          {text:'📊 BuzzBooks', q:'Tell me about BuzzBooks'},
+          {text:'⚕️ SAHPRA', q:'Tell me about SAHPRA'}
+        ]
+      },
+      {
+        id: 'buzzbooks',
+        keywords: ['buzzbook','buzz book','accounting','tax','sars','bookkeep','payroll','cipc','cidb','bryanston','advisory'],
+        response: ()=> "📊 <b>BuzzBooks — Accounting, Tax & Compliance</b><br><br>A professional website for a Bryanston-based firm serving <b>500+ clients</b> across 9 industries.<br><br>🔹 <b>AI Chat Agent</b> — instant answers about services, pricing, SARS compliance<br>🔹 <b>WhatsApp Auto-Respond</b> — service menu popup with 9 pre-formatted enquiries<br>🔹 <b>Services:</b> Bookkeeping, Tax returns, SARS compliance, Payroll, CIPC/CIDB registrations, Business advisory<br><br>🛠️ <b>Tech:</b> HTML5, CSS3, JavaScript, AI Chatbot, WhatsApp API<br><br>✨ Every WhatsApp lead arrives pre-qualified with clear service interest!",
+        suggestions: [
+          {text:'🛒 Retail Agent', q:'Tell me about Retail Agent AI'},
+          {text:'💧 Umgeni Water', q:'Tell me about Umgeni Water'},
+          {text:'⚕️ SAHPRA', q:'Tell me about SAHPRA'}
+        ]
+      },
+      {
+        id: 'sahpra',
+        keywords: ['sahpra','regulat','health product','pharma','medicine','compliance','regulatory','orchestrator','research agent'],
+        response: ()=> "⚕️ <b>SAHPRA Regula AI — Health Product Regulation</b><br><br>An AI-powered regulatory workspace with <b>3 coordinated agents</b>:<br><br>🔹 <b>Research Agent</b> — Knowledge base search with source verification<br>🔹 <b>Workflow Agent</b> — Compliance task checklists with priorities & deadlines<br>🔹 <b>Orchestrator Agent</b> — Breaks complex requests into routed steps<br><br>Also features document review, compliance dashboards, notifications & admin panel.<br><br>🛠️ <b>Tech:</b> React, JavaScript, Multi-Agent AI, NLP, Vercel<br><br><a href='https://sahprawebapp.vercel.app/#home' target='_blank' style='color:#e63946;font-weight:700;'>🚀 Explore →</a>",
+        suggestions: [
+          {text:'🛒 Retail Agent', q:'Tell me about Retail Agent AI'},
+          {text:'💧 Umgeni Water', q:'Tell me about Umgeni Water'},
+          {text:'📊 BuzzBooks', q:'Tell me about BuzzBooks'}
+        ]
+      },
+      {
+        id: 'agentic',
+        keywords: ['agentic','taskade','grocery','studybot','n8n','zapier','automation','workflow suite','grocery flow'],
+        response: ()=> "🤖 <b>Agentic Workflow Suite</b> — AI-powered apps for real-world automation:<br><br>🥦 <b>Grocery Flow Manager</b> — Smart shopping lists & waste reduction<br>🎓 <b>TUT StudyBot Pro</b> — 20+ AI tools for students (Gemini, Groq, HuggingFace)<br>📱 <b>UoT WIL Analytics</b> — Reporting & analytics dashboard<br><br>🔗 All integrated via <b>Taskade + n8n</b> agentic orchestration<br><br>Plus 4 Flagship projects: Retail Agent AI, Umgeni Water, BuzzBooks & SAHPRA Regula AI!",
+        suggestions: [
+          {text:'🚀 Flagship projects', q:'Tell me about the flagship projects'},
+          {text:'🎓 StudyBot', q:'Tell me about TUT StudyBot'},
+          {text:'💻 Tech stack', q:'What are your skills?'}
+        ]
+      },
+      {
+        id: 'projects',
+        keywords: ['project','portfolio','built','all project','flagship','what have you','show me','demo','app'],
+        response: ()=> "📁 <b>Complete Project Portfolio</b><br><br>🏥 <b>WIL:</b><br>• Doctors Appointment — Full-stack booking system<br><br>⚖️ <b>Graduate:</b><br>• SA Case Law AI — Semantic legal search + GPT<br>• Resume Builder — Template builder<br><br>🚀 <b>Flagship (Latest):</b><br>• 🛒 Retail Agent AI — AI retail operations<br>• 💧 Umgeni Water Ops — Water utility dashboard<br>• 📊 BuzzBooks — Accounting with AI chat<br>• ⚕️ SAHPRA Regula AI — Multi-agent regulatory platform<br><br>🤖 <b>Agentic Suite:</b><br>• Grocery Flow, TUT StudyBot Pro, WIL Analytics<br><br>Click the <b>'🚀 Flagship'</b> filter tab to see the latest!",
+        suggestions: [
+          {text:'🛒 Retail Agent', q:'Tell me about Retail Agent AI'},
+          {text:'💧 Umgeni', q:'Tell me about Umgeni Water'},
+          {text:'📊 BuzzBooks', q:'Tell me about BuzzBooks'}
+        ]
+      },
+      {
+        id: 'awards',
+        keywords: ['award','certif','achievement','recognition','badge','google ai','aws','ibm','meta','fnb','cisco'],
+        response: ()=> "🏆 <b>Awards & Certifications (10+):</b><br><br>☁️ AWS Cloud Practitioner — Amazon<br>🔷 Azure AI Engineer Associate — Microsoft<br>🤖 IBM Full Stack Developer<br>📱 Meta Frontend Developer<br>🔍 Google AI Fundamentals<br>⭐ FNB App Academy Top Performer<br>🛡️ CISCO Cybersecurity<br>📊 Data Management Certificate<br>🧠 NLP Specialization<br><br><a href='award.html' style='color:#e63946;font-weight:700;'>🏅 See all awards & certificates →</a>",
+        suggestions: [
+          {text:'🎓 Education', q:'Tell me about education'},
+          {text:'💻 Skills', q:'What are your skills?'},
+          {text:'🛤️ Roadmap', q:'Show me career roadmap'}
+        ]
+      },
+      {
+        id: 'skills',
+        keywords: ['skill','tech stack','technology','what can you do','language','programming','react','python','node','django','mongodb','cloud'],
+        response: ()=> "💻 <b>Technical Skills & Proficiency:</b><br><br>⚛️ React.js — <b>88%</b> ████████░░<br>🐍 Python/Django — <b>85%</b> ████████░░<br>🔧 Node.js/Express — <b>78%</b> ███████░░░<br>🤖 Agentic AI (n8n/Taskade) — <b>78%</b><br>🎤 Voice AI / Web Speech — <b>80%</b><br>☁️ AWS & Azure Cloud<br>🗃️ MongoDB & SQL<br>📊 Data Science & NLP<br>🧪 Machine Learning / AI<br><br>Also: Full-Stack Development, REST APIs, Responsive Design, CI/CD",
+        suggestions: [
+          {text:'📁 Projects', q:'Show me projects'},
+          {text:'🏆 Awards', q:'Show me awards'},
+          {text:'🎓 Education', q:'Education details'}
+        ]
+      },
+      {
+        id: 'education',
+        keywords: ['education','study','university','tut','degree','diploma','school','qualification','tshwane'],
+        response: ()=> "🎓 <b>Education & Qualifications:</b><br><br>📜 <b>Diploma in Computer Science</b><br>Tshwane University of Technology (TUT) — 2025<br><br>🏦 <b>FNB App Academy Graduate</b><br>Full Stack Development & AI Integration — 2025<br><br>☁️ <b>Data Science</b><br>AWS — 2024<br><br>Plus 10+ professional certifications from Google, Microsoft, AWS, IBM, Meta & CISCO.",
+        suggestions: [
+          {text:'🏆 Certifications', q:'Show me certifications'},
+          {text:'🛤️ Career path', q:'Show me career roadmap'},
+          {text:'💻 Skills', q:'What are your skills?'}
+        ]
+      },
+      {
+        id: 'experience',
+        keywords: ['experience','work','career','roadmap','journey','timeline','job','internship','wil','graduate program'],
+        response: ()=> "🛤️ <b>Career Roadmap & Experience:</b><br><br>✅ <b>2024-2025:</b> Work Integrated Learning (WIL)<br>Built full-stack apps, AI projects, earned cloud certifications<br><br>🎓 <b>2025-Present:</b> Graduate Program (Advanced Track)<br>AI engineering, scalable architectures, mentoring<br><br>🚀 <b>Q3 2026:</b> Launching Tiyani AI v2 with LLM<br>Generative AI for portfolio Q&A<br><br>🎯 <b>2027+:</b> Senior Developer / Tech Lead<br>Leading AI product teams",
+        suggestions: [
+          {text:'🎓 Education', q:'Tell me about education'},
+          {text:'📁 Projects', q:'Show me projects'},
+          {text:'📧 Hire me', q:'How can I hire Tiyani?'}
+        ]
+      },
+      {
+        id: 'personas',
+        keywords: ['person-os','personal os','habit','workflow','productivity','routine','system','framework'],
+        response: ()=> "🧠 <b>Tiyani's Person-OS</b><br><br>A complete personal operating system framework covering:<br>🔹 Daily habits & routines<br>🔹 Productivity tools & workflows<br>🔹 Learning systems<br>🔹 AI-powered automation<br><br><a href='personal.html' style='color:#e63946;font-weight:700;'>🧠 Explore my Person-OS →</a>",
+        suggestions: [
+          {text:'💻 Skills', q:'What are your skills?'},
+          {text:'🤖 Agentic apps', q:'Tell me about agentic apps'}
+        ]
+      },
+      {
+        id: 'contact',
+        keywords: ['contact','email','phone','whatsapp','hire','reach','connect','freelance','consulting','linkedin','available'],
+        response: ()=> "📧 <b>Get in Touch with Tiyani:</b><br><br>✉️ <b>Email:</b> kbmagoda2024@gmail.com<br>📞 <b>Phone:</b> +27 60 817 5627<br>💬 <b>WhatsApp:</b> Click the green button (bottom-left)<br>🔗 <b>LinkedIn:</b> <a href='https://linkedin.com/in/tiyani-manganyi-137625316/' target='_blank' style='color:#e63946;'>View Profile</a><br>🐙 <b>GitHub:</b> <a href='https://github.com/Tiyani-Manganyi' target='_blank' style='color:#e63946;'>View Repos</a><br><br>✅ <b>Available for:</b> Full-time roles, freelance work & Agentic AI consulting",
+        suggestions: [
+          {text:'📁 See projects', q:'Show me projects'},
+          {text:'📄 Download CV', q:'Where can I get the CV?'}
+        ]
+      },
+      {
+        id: 'about',
+        keywords: ['about','who is','who are','introduce','tell me about tiyani','background','bio','summary'],
+        response: ()=> "👨‍💻 <b>Tiyani Manganyi</b><br><br>🏠 Based in Pretoria, South Africa<br>🎓 Diploma in Computer Science — TUT<br>💼 AI & Agentic Developer<br><br>Built <b>10+ projects</b> including AI tools, e-commerce platforms, and 5+ Agentic automation apps. Earned <b>10+ certifications</b> from Google, AWS, IBM, Microsoft & Meta.<br><br>🎯 <b>Mission:</b> Human-centric AI that automates workflows and enhances productivity.<br><br>🏆 FNB App Academy Top Performer | Multiple cloud certifications | Creator of voice-enabled AI assistants",
+        suggestions: [
+          {text:'📁 Projects', q:'Show me all projects'},
+          {text:'🏆 Awards', q:'Show me awards'},
+          {text:'📧 Contact', q:'How can I contact Tiyani?'}
+        ]
+      },
+      {
+        id: 'voice',
+        keywords: ['voice','speech','mic','microphone','speak','talk','listen','tts','read aloud'],
+        response: ()=> "🎤 <b>Voice Features:</b><br><br>🗣️ <b>Voice Input:</b> Click the purple mic 🎙️ button to speak your question — I'll transcribe and answer!<br><br>🔊 <b>Voice Output:</b> Click the 🔊 button in my header to enable voice replies — I'll read answers aloud! You can also click the 🔊 icon on any message to hear it.<br><br>Works with Web Speech API in Chrome, Edge & Safari.",
+        suggestions: [
+          {text:'📁 Projects', q:'Show me projects'},
+          {text:'💻 Skills', q:'What are your skills?'}
+        ]
+      },
+      {
+        id: 'cv',
+        keywords: ['cv','resume','download','pdf','curriculum'],
+        response: ()=> "📄 <b>Download Tiyani's CV:</b><br><br>You can download the full CV/Resume from the Resume section on this page, or click below:<br><br><a href='assets/pdf/cv.pdf' download style='color:#e63946;font-weight:700;'>📥 Download CV (PDF) →</a>",
+        suggestions: [
+          {text:'📧 Contact', q:'How can I contact Tiyani?'},
+          {text:'🏆 Awards', q:'Show me certifications'}
+        ]
+      },
+      {
+        id: 'studybot',
+        keywords: ['studybot','tut bot','student bot','gemini','groq','hugging face','study tool'],
+        response: ()=> "🎓 <b>TUT StudyBot Pro</b><br><br>An AI-powered student companion with <b>20+ tools</b> built specifically for TUT students:<br><br>🔹 Powered by <b>Gemini, Groq & Hugging Face</b><br>🔹 Study assistance & note summarization<br>🔹 AI-powered research helpers<br>🔹 Exam preparation tools<br><br><a href='https://student-bot-app-rep.vercel.app/' target='_blank' style='color:#e63946;font-weight:700;'>🚀 Launch StudyBot →</a>",
+        suggestions: [
+          {text:'🤖 Agentic apps', q:'Tell me about agentic apps'},
+          {text:'📁 All projects', q:'Show me all projects'}
+        ]
+      },
+      {
+        id: 'doctor',
+        keywords: ['doctor','appointment','booking','hospital','medical','health app'],
+        response: ()=> "🏥 <b>Doctors Appointment System</b><br><br>A full-stack booking system built during the WIL programme. Features patient registration, doctor scheduling, appointment booking & management, and a responsive UI.<br><br>🛠️ <b>Category:</b> WIL Project",
+        suggestions: [
+          {text:'⚖️ Case Law AI', q:'Tell me about SA Case Law AI'},
+          {text:'📁 All projects', q:'Show me all projects'}
+        ]
+      },
+      {
+        id: 'caselaw',
+        keywords: ['case law','legal','law','court','semantic search','justice'],
+        response: ()=> "⚖️ <b>SA Case Law AI</b><br><br>A semantic legal search engine powered by GPT for South African case law. Uses AI to understand legal queries and return relevant precedents and case summaries.<br><br>🛠️ <b>Category:</b> Graduate Project<br><br><a href='https://4ir-ai-tut.base44.app/' target='_blank' style='color:#e63946;font-weight:700;'>🚀 Try Demo →</a>",
+        suggestions: [
+          {text:'📄 Resume Builder', q:'Tell me about Resume Builder'},
+          {text:'📁 All projects', q:'Show me all projects'}
+        ]
+      },
+      {
+        id: 'resume_builder',
+        keywords: ['resume builder','cv builder','template builder','resume app'],
+        response: ()=> "📄 <b>AI Resume Builder</b><br><br>A template-based resume/CV builder that helps users create professional documents quickly.<br><br>🛠️ <b>Category:</b> Graduate Project<br><br><a href='https://4ir-resume.vercel.app/' target='_blank' style='color:#e63946;font-weight:700;'>🚀 Try Demo →</a>",
+        suggestions: [
+          {text:'📁 All projects', q:'Show me all projects'},
+          {text:'📄 Download CV', q:'Where can I get Tiyani CV?'}
+        ]
+      }
+    ];
+
+    // ── Intent matching with fuzzy scoring ──
+    function matchIntent(text){
+      const lower = text.toLowerCase().replace(/[^a-z0-9\s]/g,'');
+      const words = lower.split(/\s+/);
+      let bestScore = 0, bestIntent = null;
+
+      for(const intent of intents){
+        let score = 0;
+        for(const kw of intent.keywords){
+          if(lower.includes(kw)){
+            score += kw.split(' ').length * 3; // multi-word keywords score higher
+          } else {
+            // fuzzy: check if any word starts with keyword or vice versa
+            for(const w of words){
+              if(w.length > 2 && kw.startsWith(w)) score += 1;
+              if(kw.length > 2 && w.startsWith(kw)) score += 1;
+            }
+          }
+        }
+        if(score > bestScore){
+          bestScore = score;
+          bestIntent = intent;
+        }
+      }
+      return bestScore >= 2 ? bestIntent : null;
+    }
+
+    function getResponse(text){
+      const intent = matchIntent(text);
+      if(intent){
+        lastIntent = intent.id;
+        conversationHistory.push({role:'user', text, intent: intent.id});
+        return { html: intent.response(), suggestions: intent.suggestions || [] };
+      }
+
+      // Context-aware follow-up
+      if(lastIntent && /^(more|details|tell me more|explain|what else|go on|continue)/.test(text.toLowerCase())){
+        const prev = intents.find(i => i.id === lastIntent);
+        if(prev) return { html: prev.response(), suggestions: prev.suggestions || [] };
+      }
+
+      // Fallback
+      conversationHistory.push({role:'user', text, intent: null});
+      lastIntent = null;
+      return {
+        html: "🤖 I'm not sure about that, but I can help with:<br><br>🚀 <b>Projects</b> — Retail Agent, Umgeni Water, BuzzBooks, SAHPRA, and more<br>🤖 <b>Agentic apps</b> — Grocery Flow, StudyBot, WIL Analytics<br>🏆 <b>Awards</b> — 10+ certifications<br>💻 <b>Skills</b> — React, Python, AI/ML, Cloud<br>🎓 <b>Education</b> & career roadmap<br>📧 <b>Contact</b> info & hiring<br><br>Try asking something specific like <b>\"Tell me about Umgeni Water\"</b> or <b>\"What are your skills?\"</b>",
+        suggestions: [
+          {text:'📁 Projects', q:'Show me all projects'},
+          {text:'💻 Skills', q:'What are your skills?'},
+          {text:'📧 Contact', q:'How can I contact Tiyani?'}
+        ]
+      };
+    }
+
+    // ── Process input (from text, voice, or chip) ──
+    function processUserInput(text){
+      if(!text || !text.trim()) return;
+      const msg = text.trim();
+      addUserMessage(msg);
+      if(chatInput) chatInput.value = '';
+
+      // Show typing indicator, then respond
+      const typingEl = showTyping();
+      const delay = 400 + Math.random() * 800; // realistic delay
+
+      setTimeout(()=>{
+        removeTyping(typingEl);
+        const result = getResponse(msg);
+        addBotMessage(result.html, result.suggestions);
+      }, delay);
+    }
+
+    // ── Send button & enter key ──
+    sendBtn?.addEventListener('click', ()=> processUserInput(chatInput?.value));
+    chatInput?.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') processUserInput(chatInput?.value);
+    });
+
+    // ── Voice Recognition (STT) ──
+    let recognition = null, isListening = false;
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if(SpeechRecognition){
@@ -1224,126 +1838,38 @@
       recognition.continuous = false;
       recognition.interimResults = false;
       recognition.lang = 'en-US';
-    }
 
-    function addMessage(text, isUser){
-      if(!chatMsgs) return;
-
-      const div = document.createElement('div');
-      div.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
-      div.innerHTML = text;
-      chatMsgs.appendChild(div);
-      chatMsgs.scrollTop = chatMsgs.scrollHeight;
-    }
-
-    function getAIResponse(userMsg){
-      const lower = (userMsg || '').toLowerCase();
-
-      if(lower.includes('agentic') || lower.includes('taskade') ||
-         lower.includes('grocery') || lower.includes('store') ||
-         lower.includes('cover letter') || lower.includes('qr') ||
-         lower.includes('planner'))
-        return "🤖 Agentic Suite includes: Grocery Flow Manager, Simple Store Manager, AI Cover Letter Generator, QR Pulse Studio, and AI Productivity Planner – all live on Taskade!";
-
-      if(lower.includes('award') || lower.includes('certification'))
-        return "🏆 Tiyani has 15+ awards: Google AI, Azure AI Engineer, IBM Full Stack, AWS Cloud Practitioner, Meta Frontend, FNB Top Performer, and Agentic AI Champion.";
-
-      if(lower.includes('person-os') || lower.includes('personal os'))
-        return "🧠 My Person-OS is a complete framework of my habits, tools, and workflows. Click 'my person-os' in the navigation to explore!";
-
-      if(lower.includes('skill'))
-        return "💻 Core skills: React, Python, Node.js, MongoDB, Agentic automation (n8n/Taskade), Voice AI, and full‑stack development.";
-
-      if(lower.includes('project'))
-        return "📁 Featured projects: Doctors Appointment, SA Case Law AI, AI Resume Analyzer, and the 5 Agentic Taskade apps.";
-
-      if(lower.includes('contact'))
-        return "📧 Email: kbmagoda2024@gmail.com | 📞 Phone: +27 60 817 5627 | WhatsApp via floating button.";
-
-      return "I'm Tiyani AI. Ask me about Agentic apps, awards, Person-OS, skills, or contact info. Try 'What Agentic apps?' or 'Show me awards'.";
-    }
-
-    function sendMessage(){
-      if(!chatInput) return;
-      const msg = chatInput.value.trim();
-      if(!msg) return;
-
-      addMessage(msg, true);
-      chatInput.value = '';
-
-      setTimeout(()=>{
-        const reply = getAIResponse(msg);
-        addMessage(reply, false);
-      }, 120);
-    }
-
-    if(sendBtn){
-      sendBtn.addEventListener('click', sendMessage);
-    }
-
-    if(chatInput){
-      chatInput.addEventListener('keydown', (e)=>{
-        if(e.key === 'Enter') sendMessage();
-      });
-    }
-
-    // Voice recognition
-    let isListening = false;
-
-    if(recognition && voiceBtn){
-      voiceBtn.addEventListener('click', ()=>{
+      voiceBtn?.addEventListener('click', ()=>{
         if(isListening) return;
-
         isListening = true;
         voiceBtn.classList.add('listening');
-
-        try {
-          recognition.start();
-        } catch (err) {
-          isListening = false;
-          voiceBtn.classList.remove('listening');
-        }
+        try { recognition.start(); }
+        catch(e){ isListening = false; voiceBtn.classList.remove('listening'); }
       });
 
       recognition.onresult = (event)=>{
         const transcript = event?.results?.[0]?.[0]?.transcript || '';
-        if(!transcript) return;
-
-        if(chatInput) chatInput.value = transcript;
-        addMessage(transcript, true);
-
-        if(chatInput) chatInput.value = '';
-        setTimeout(()=>{
-          const reply = getAIResponse(transcript);
-          addMessage(reply, false);
-        }, 120);
+        if(transcript) processUserInput(transcript);
       };
 
-      recognition.onerror = ()=>{
-        isListening = false;
-        voiceBtn.classList.remove('listening');
-      };
-
-      recognition.onend = ()=>{
-        isListening = false;
-        voiceBtn.classList.remove('listening');
-      };
+      recognition.onerror = ()=>{ isListening = false; voiceBtn?.classList.remove('listening'); };
+      recognition.onend = ()=>{ isListening = false; voiceBtn?.classList.remove('listening'); };
     } else if(voiceBtn){
       voiceBtn.disabled = true;
       voiceBtn.style.opacity = 0.5;
-      voiceBtn.title = 'Voice recognition is not supported in this browser.';
+      voiceBtn.title = 'Voice not supported in this browser';
     }
 
-    // Quick chips
+    // Load voices for TTS
+    if(window.speechSynthesis){
+      speechSynthesis.onvoiceschanged = ()=> speechSynthesis.getVoices();
+    }
+
+    // ── Quick chips ──
     document.querySelectorAll('.quick-chip').forEach(chip=>{
       chip.addEventListener('click', ()=>{
         const q = chip.getAttribute('data-question');
-        if(!q) return;
-
-        addMessage(q, true);
-        setTimeout(()=>{
-          addMessage(getAIResponse(q), false);
-        }, 120);
+        if(q) processUserInput(q);
       });
     });
 
@@ -1353,8 +1879,14 @@
 
     tabs.forEach(tab=>{
       tab.addEventListener('click', function(){
-        tabs.forEach(t=>t.classList.remove('active'));
+        tabs.forEach(t=>{
+          t.classList.remove('active');
+          t.style.backgroundColor = '#f3f4f6';
+          t.style.color = '#374151';
+        });
         this.classList.add('active');
+        this.style.backgroundColor = '#3b82f6';
+        this.style.color = 'white';
 
         const filter = this.getAttribute('data-filter');
         projectCards.forEach(card=>{
@@ -1363,6 +1895,100 @@
           else card.style.display = 'none';
         });
       });
+    });
+
+    // ═══════════════════════════════════════════════
+    // PROJECT DETAIL MODAL SYSTEM
+    // ═══════════════════════════════════════════════
+    const projectData = {
+      retail: {
+        img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800',
+        badge: '🛒 Retail AI Agent',
+        title: 'Retail Agent AI — Intelligent Retail Operations',
+        desc: 'An AI-powered retail operations platform that brings autonomous intelligence to store management. The system features smart inventory tracking with predictive restocking, dynamic pricing engines that adapt to market demand, customer behaviour analytics, and an AI assistant that handles product queries and recommendations 24/7. Built as a full-stack application deployed on Render with real-time data processing.',
+        problem: 'Small to medium retail businesses in South Africa struggle with fragmented tools for inventory, pricing, and customer engagement. Manual stock checks lead to overstocking or stockouts, pricing decisions are reactive rather than data-driven, and customer support is limited to business hours. This results in lost revenue, wasted inventory, and poor customer experience — especially for retailers who cannot afford enterprise solutions.',
+        conclusion: 'The Retail Agent AI consolidates inventory management, dynamic pricing, and customer intelligence into a single AI-driven platform. By automating routine decisions and providing predictive analytics, the system reduces stockout incidents, optimises pricing for maximum margins, and delivers always-on customer support. This demonstrates that agentic AI can democratise enterprise-grade retail intelligence for businesses of any size.',
+        tech: ['Python', 'Flask', 'AI/ML', 'REST API', 'Render', 'Agentic AI', 'Analytics'],
+        url: 'https://retail-agent-2p8b.onrender.com/'
+      },
+      umgeni: {
+        img: 'https://images.unsplash.com/photo-1504297050568-910d24c426d3?w=800',
+        badge: '💧 Water Intelligence Platform',
+        title: 'Umgeni Water Integrated Operations',
+        desc: 'A comprehensive operations dashboard prototype for monitoring bulk water utility infrastructure in the uMngeni region of KwaZulu-Natal, South Africa. The system unifies production monitoring, reservoir storage levels, water quality indices, infrastructure health checks, alarm management, SCADA/telemetry concepts, and community communication into one integrated workspace. Features include demand forecasting, hydraulic scenario modelling, leak detection, predictive maintenance, and drought/flood watch with live weather data.',
+        problem: 'Water utility operators in South Africa work across disconnected tools for telemetry, asset management, quality sampling, alarm handling, maintenance scheduling, and public notices. This fragmentation causes delayed responses to infrastructure failures, inconsistent water quality monitoring, and poor communication with communities during service disruptions. With increasing droughts and aging infrastructure, the need for a unified operations view is critical for ensuring clean water delivery to millions.',
+        conclusion: 'The Umgeni Water Ops platform demonstrates that a single integrated workspace can replace fragmented utility tools, giving operators real-time visibility across production, quality, maintenance, and community communication. The prototype validates the concept of unified water operations intelligence — combining SCADA data, predictive analytics, and governance features designed for real-world deployment.',
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'Open-Meteo API', 'SCADA Concepts', 'Dashboard Design', 'Vercel'],
+        url: 'https://umgeni-web.vercel.app/'
+      },
+      buzzbooks: {
+        img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800',
+        badge: '📊 Business Accounting Platform',
+        title: 'BuzzBooks — Accounting, Tax & Compliance',
+        desc: 'A full-service professional website built for Buzz Books, a Bryanston-based accounting and advisory firm. The platform features an AI-powered chat agent that provides instant answers about services, pricing, SARS compliance, and company registration. The WhatsApp integration includes an innovative auto-respond service menu system — when visitors click WhatsApp, they see a popup with all 9 services, and selecting one sends a pre-formatted enquiry message. The site serves 500+ clients across 9 industries.',
+        problem: 'Small accounting firms in South Africa lose potential clients because their websites are static brochures with no interactive engagement. Visitors leave without understanding which services they need, WhatsApp enquiries are vague and unstructured making it hard for the firm to respond efficiently, and after-hours visitors get no assistance at all. This results in missed leads, slow response times, and a poor first impression.',
+        conclusion: 'BuzzBooks transforms the traditional accounting firm website into an intelligent lead-generation platform. The AI chat agent handles common enquiries 24/7, the WhatsApp service menu ensures every lead arrives pre-qualified with clear service interest, and the auto-respond system dramatically reduces response time. This demonstrates how AI and smart UX can modernise professional service businesses.',
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'AI Chatbot', 'WhatsApp API', 'Responsive Design', 'UX/UI'],
+        url: null
+      },
+      sahpra: {
+        img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800',
+        badge: '⚕️ Regulatory AI Platform',
+        title: 'SAHPRA Regula AI — Health Product Regulation',
+        desc: 'An AI-powered regulatory workspace for the South African Health Products Regulatory Authority (SAHPRA) ecosystem. The platform features three coordinated AI agents: a Research Agent that searches regulatory knowledge bases and produces briefs with source verification, a Workflow Agent that builds compliance task checklists with priorities and due dates, and an Orchestrator Agent that breaks complex regulatory requests into routed steps. Additional features include document review, compliance dashboards, notifications, and an administration panel.',
+        problem: 'Health product regulation in South Africa involves complex, multi-step processes spread across separate tools and databases. Pharmaceutical companies, medical device manufacturers, and regulatory professionals spend excessive time manually researching SAHPRA requirements, tracking compliance tasks across spreadsheets, and reviewing documents against evolving regulatory checklists. This leads to missed deadlines, compliance gaps, and delayed access to essential health products.',
+        conclusion: 'SAHPRA Regula AI proves that agentic AI architecture — with specialised research, workflow, and orchestrator agents working in coordination — can dramatically streamline regulatory processes. By unifying research, task management, and document review into one intelligent workspace, the platform reduces the cognitive burden on regulatory professionals and minimises compliance errors. The multi-agent architecture demonstrates a scalable approach to AI-assisted regulation.',
+        tech: ['React', 'JavaScript', 'Multi-Agent AI', 'NLP', 'Document Review', 'Vercel', 'Dashboard Design'],
+        url: 'https://sahprawebapp.vercel.app/#home'
+      }
+    };
+
+    function openProjectModal(key){
+      const d = projectData[key];
+      if(!d) return;
+      document.getElementById('pmImg').src = d.img;
+      document.getElementById('pmImg').alt = d.title;
+      document.getElementById('pmBadge').textContent = d.badge;
+      document.getElementById('pmTitle').textContent = d.title;
+      document.getElementById('pmDesc').textContent = d.desc;
+      document.getElementById('pmProblem').textContent = d.problem;
+      document.getElementById('pmConclusion').textContent = d.conclusion;
+
+      const techWrap = document.getElementById('pmTech');
+      techWrap.innerHTML = '';
+      d.tech.forEach(t => {
+        const s = document.createElement('span');
+        s.textContent = t;
+        techWrap.appendChild(s);
+      });
+
+      const actionsWrap = document.getElementById('pmActions');
+      actionsWrap.innerHTML = '';
+      if(d.url){
+        const a = document.createElement('a');
+        a.href = d.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'btn btn-apply';
+        a.innerHTML = '🚀 Live Demo';
+        actionsWrap.appendChild(a);
+      }
+
+      document.getElementById('projectModalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal(){
+      document.getElementById('projectModalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('pmClose').addEventListener('click', closeProjectModal);
+    document.getElementById('projectModalOverlay').addEventListener('click', (e) => {
+      if(e.target === e.currentTarget) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closeProjectModal();
     });
   </script>
 </body>
